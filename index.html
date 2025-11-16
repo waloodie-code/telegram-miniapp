@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Mini App</title>
+</head>
+<body style="font-family: sans-serif; padding: 20px;">
+<h2>Welcome!</h2>
+<p>Click the button below to try the feature.</p>
+
+<button onclick="buyFeature()">Buy Feature (10 Stars)</button>
+
+<script>
+function buyFeature() {
+    Telegram.WebApp.showPopup({
+        title: "Purchase",
+        message: "Do you want to purchase this feature?",
+        buttons: [{ id: "buy", type: "default", text: "Yes" }]
+    }, (button) => {
+        if (button === "buy") {
+            Telegram.WebApp.close();
+        }
+    });
+}
+</script>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</body>
+</html>
